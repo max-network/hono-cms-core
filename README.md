@@ -26,7 +26,7 @@ Published to GitHub Packages:
 }
 ```
 
-`hono` (^4), `zod` (^4) and `@max-network/worker-utils` (`>=1.42.0 <2.0.0`) are **peer dependencies**: the consuming site provides them, so there is exactly one copy of each in the bundle.
+`hono` (`^4.13.5 || ^5.0.0`), `zod` (^4) and `@max-network/worker-utils` (`>=1.42.0 <2.0.0`) are **peer dependencies**: the consuming site provides them, so there is exactly one copy of each in the bundle.
 
 ## Usage
 

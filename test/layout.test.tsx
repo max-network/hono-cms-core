@@ -72,6 +72,15 @@ describe("robots and canonical", () => {
   })
 })
 
+describe("descriptions", () => {
+  it("caps an admin-edited description at a search snippet's length", () => {
+    const html = render({ chrome, description: "word ".repeat(80) })
+    const meta = html.match(/<meta name="description" content="([^"]*)"/)
+    expect(meta?.[1]?.length).toBeLessThanOrEqual(160)
+    expect(meta?.[1]).toMatch(/\u2026$/)
+  })
+})
+
 describe("sitemap and robots", () => {
   const withPages: SiteChrome = {
     ...chrome,

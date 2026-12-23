@@ -1,9 +1,12 @@
 import type { FC, PropsWithChildren } from "hono/jsx"
 import { raw } from "hono/html"
 import { ldScript } from "@max-network/seo"
+import { textExcerpt } from "@max-network/worker-utils"
 import { Header } from "./Header.js"
 import { Footer } from "./Footer.js"
 import type { SiteChrome } from "../lib/chrome.js"
+
+const SNIPPET_LENGTH = 160
 
 interface LayoutProps {
   /** Normalized site chrome (built by the consumer from its own config). */
@@ -36,14 +39,12 @@ export const Layout: FC<PropsWithChildren<LayoutProps>> = ({
 }) => {
   const seo = chrome.seo ?? {}
   const pageTitle = title ? `${title} – ${chrome.name}` : `${chrome.name} – ${chrome.fullName}`
-  const desc = description ?? chrome.description
+  const desc = textExcerpt(description ?? chrome.description, SNIPPET_LENGTH)
   const canonicalUrl = `${chrome.domain}${path}`
   const image = ogImage ?? seo.ogImageDefault ?? "/images/og-default.jpg"
   const ogImageUrl = image.startsWith("http") ? image : `${chrome.domain}${image}`
 
-  // One `@id` per node so the Organization and the WebSite are a connected graph rather than two
-  // unrelated blobs: the WebSite names its publisher, and anything else on the page can point at
-  // either by id. A caller-supplied organizationJsonLd keeps its own shape but still gets the id.
+  // A caller-supplied organizationJsonLd keeps its own shape but still gets the graph id.
   const orgId = `${chrome.domain}/#organization`
   const suppliedOrg = seo.organizationJsonLd
   const organizationJsonLd = suppliedOrg
